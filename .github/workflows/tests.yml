@@ -4,6 +4,12 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      run_integration:
+        description: "Run Docker/Nextflow integration, including downloads and data preparation"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -37,6 +43,7 @@ jobs:
         run: python scripts/run_m1_optimality_suite.py --plan-only
 
   docker-nextflow-integration:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_integration }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     needs: python-validation
