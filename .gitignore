@@ -64,3 +64,4 @@ results/full_esm_workspace/
 results/validation_workspace/
 results/preview_workspace/
 .nextflow/
+results/h3n2_rsv_surveillance/

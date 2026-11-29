@@ -319,7 +319,25 @@ A Nextflow launcher is included in the repository as `./nextflow`.
 docker build -t h3n2-rsv-surveillance:1.0.0 .
 ```
 
+### Run software tests only (recommended first)
+
+After building the Docker image, create the local directories and run:
+
+```bash
+mkdir -p data/raw .cache/esm-hf .cache/esm-chunks
+./nextflow run main.nf -profile docker,test
+```
+
+This test-only stage runs the Python unit and workflow-contract tests.
+It does not download ECDC, NASA POWER, or NCBI data, or run model analysis.
+
 ### Run the standard CPU workflow
+
+When NCBI sequence data must be downloaded, set your NCBI contact email before running the full workflow:
+
+```bash
+export NCBI_EMAIL="your-email@example.org"
+```
 
 The standard CPU workflow skips optional ESM embedding generation:
 
@@ -327,7 +345,6 @@ The standard CPU workflow skips optional ESM embedding generation:
 ./nextflow run main.nf \
   -profile docker \
   --stage all \
-  --project . \
   --skip_esm true
 ```
 
@@ -346,7 +363,6 @@ For workflows that have already prepared their inputs, `--stage data` can be use
 ./nextflow run main.nf \
   -profile docker \
   --stage all \
-  --project . \
   --skip_esm true \
   --refresh_data true
 ```

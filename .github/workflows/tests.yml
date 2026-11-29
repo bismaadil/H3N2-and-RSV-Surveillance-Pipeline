@@ -83,7 +83,7 @@ jobs:
           ./nextflow -version
 
       - name: Preview DSL2 workflow
-        run: ./nextflow run main.nf -preview --stage all --project .
+        run: ./nextflow run main.nf -preview --stage all
 
       - name: Download ECDC surveillance source data
         run: python scripts/01_download_epi_data.py --refresh
@@ -100,7 +100,7 @@ jobs:
         run: python scripts/00_validate_inputs.py
 
       - name: Run Nextflow tests in Docker
-        run: ./nextflow run main.nf -profile docker,test --project . -resume
+        run: ./nextflow run main.nf -profile docker,test -resume
 
       - name: Execute offline data-preparation DAG in Docker
         run: |
@@ -108,7 +108,6 @@ jobs:
             -profile docker,offline \
             --stage data \
             --skip_esm true \
-            --project . \
             --outdir results/ci_nextflow_data \
             -with-report results/ci_nextflow_report.html \
             -with-timeline results/ci_nextflow_timeline.html \
