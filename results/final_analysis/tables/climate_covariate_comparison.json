@@ -1,0 +1,116 @@
+{
+  "primary_climate_variable": "specific_humidity",
+  "comparison_model": "M1_climate",
+  "same_observation_window": {
+    "used_antigenic_features": [
+      "pairwise_dominant_site_divergence",
+      "esm_embedding_novelty"
+    ],
+    "source_rows": 222,
+    "fit_rows": 222,
+    "trimmed_before": 0,
+    "trimmed_after": 0,
+    "fit_start": "2022-07-04",
+    "fit_end": "2026-09-28",
+    "reason": "All candidates use the longest contiguous common antigenic-feature window.",
+    "feature_audit": {
+      "pairwise_dominant_site_divergence": {
+        "valid_weeks": 222,
+        "total_weeks": 222,
+        "coverage": 1.0,
+        "longest_contiguous_run_weeks": 222,
+        "eligible_for_feature_model": true,
+        "first_valid_week": "2022-07-04",
+        "last_valid_week": "2026-09-28"
+      },
+      "esm_embedding_novelty": {
+        "valid_weeks": 222,
+        "total_weeks": 222,
+        "coverage": 1.0,
+        "longest_contiguous_run_weeks": 222,
+        "eligible_for_feature_model": true,
+        "first_valid_week": "2022-07-04",
+        "last_valid_week": "2026-09-28"
+      }
+    }
+  },
+  "train_fraction": 0.8,
+  "training_scaling": {
+    "specific_humidity": {
+      "mean": 7.0902050040355125,
+      "sd": 2.404379274480158,
+      "missing": 0,
+      "n_valid": 222,
+      "coverage": 1.0,
+      "complete": true,
+      "mean_imputation": false
+    },
+    "temperature": {
+      "training_mean": 11.341149313962875,
+      "training_sd": 7.093958766005419,
+      "training_n": 177
+    }
+  },
+  "results": [
+    {
+      "variable": "specific_humidity",
+      "source_parameter": "QV2M",
+      "AIC": 1553.7341318730098,
+      "logLik": -758.8670659365049,
+      "optimizer_success": true,
+      "source": "primary_script06_fit",
+      "training_scaling": {
+        "mean": 7.0902050040355125,
+        "sd": 2.404379274480158,
+        "missing": 0,
+        "n_valid": 222,
+        "coverage": 1.0,
+        "complete": true,
+        "mean_imputation": false
+      }
+    },
+    {
+      "variable": "temperature",
+      "source_parameter": "T2M",
+      "AIC": 1555.804521200148,
+      "logLik": -759.902260600074,
+      "optimizer_success": true,
+      "n_converged_starts": 7,
+      "n_starts": 10,
+      "source": "independent_M1_refit",
+      "training_scaling": {
+        "training_mean": 11.341149313962875,
+        "training_sd": 7.093958766005419,
+        "training_n": 177
+      },
+      "theta": {
+        "beta_f0": 7.999999999999998,
+        "beta_r0": 5.452124972415787,
+        "season_f_sin": -0.029448021184061757,
+        "season_f_cos": 0.08372347738302066,
+        "season_r_sin": -0.09104949015902752,
+        "season_r_cos": -0.4655311687580883,
+        "omega_f0": 0.012038300935751884,
+        "omega_r0": 0.005655787379100881,
+        "a_f": 0.053761968924409764,
+        "a_r": -0.2835684232349329,
+        "phi_rf": 0.0,
+        "phi_fr": 0.0,
+        "theta_seq": 0.0,
+        "theta_e": 0.0,
+        "q_f": 11.294276429135694,
+        "q_r": 9.104846237135883,
+        "k_f": 6.855806769754492,
+        "k_r": 94.00595175406379,
+        "i0_f": 0.0020530452313245176,
+        "i0_r": 0.00015208949126500673,
+        "r0_f": 0.8059814410360366,
+        "r0_r": 0.7770691159190177
+      }
+    }
+  ],
+  "interpretation": "Exploratory model sensitivity comparison only; lower AIC does not establish a causal climate effect. QV2M is specific humidity, not relative humidity.",
+  "maxiter": 100,
+  "popsize": 8,
+  "seeds": 10
+}

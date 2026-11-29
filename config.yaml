@@ -1,0 +1,80 @@
+project:
+  title: "H3N2 and RSV Surveillance Pipeline"
+  country: "Germany"
+  start_date: "2022-07-04"   # 2022-W27, Monday
+  end_date: null              # null = latest week actually present in downloaded ECDC data
+  age_group: "total"
+  surveillance_type: "primary care sentinel"
+
+data_sources:
+  ecdc_url: "https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/refs/heads/main/data/sentinelTestsDetectionsPositivity.csv"
+  nasa_power_base_url: "https://power.larc.nasa.gov/api/temporal/daily/point"
+  ncbi_database: "protein"
+  ncbi_email_env: "NCBI_EMAIL"
+  ncbi_api_key_env: "NCBI_API_KEY"
+  ncbi_query: '("Influenza A virus"[Organism]) AND H3N2[All Fields] AND (hemagglutinin[Title] OR HA[Title])'
+  sequence_start_date: "2019-01-01"
+  sequence_end_date: null
+  max_sequence_records: 50000
+  require_human_host: true
+  min_ha1_length: 300
+  max_ha1_length: 360
+  reference_ha1_fasta: "data/reference/h3_ha1_reference.fasta"
+  reference_accession: "YEL88091.1"  # Alignment template only; not a vaccine/reference antigenic baseline
+
+climate:
+  community: "AG"
+  parameters: ["T2M", "QV2M"]
+  cities:
+    Berlin: [52.5200, 13.4050]
+    Hamburg: [53.5511, 9.9937]
+    Munich: [48.1351, 11.5820]
+    Cologne: [50.9375, 6.9603]
+    Frankfurt: [50.1109, 8.6821]
+  aggregation: "unweighted_city_mean"
+  minimum_cities_per_day: 3
+
+antigenic:
+  reference_numbering_verified: true
+  reference_numbering_verification_evidence: "Structural coordinate audit, 2026-11-27: project reference YEL88091.1 aligned to A/Aichi/2/1968 HA1 chain A, PDB 5HMG (328 residues), using the project global aligner and independent BLOSUM62 alignment. All 131 canonical A-E antigenic-site positions mapped identically with no unmapped or shifted positions. The terminal-only length difference lies beyond the antigenic-site panel."
+  current_window_trailing_weeks: 12
+  reference_window_min_weeks: 14
+  reference_window_max_weeks: 130
+  min_current_sequences: 3
+  min_reference_sequences: 10
+  max_pairs_per_week: 50000
+  max_sequences_per_country_per_window: 80
+  random_seed: 17
+  max_carry_forward_gap_weeks: 2
+  esm_model: "facebook/esm2_t12_35M_UR50D"
+  esm_revision: "dcbfb6f68520d5f0eacf3999b7ce707f546173f5"
+  esm_batch_size: 4
+  compute_esm: false
+
+model:
+  climate_variable: "specific_humidity"  # NASA POWER QV2M; specific humidity, not relative humidity
+  integration_substeps_per_week: 8
+  fit_seeds: 10
+  differential_evolution_popsize: 8
+  differential_evolution_maxiter: 100
+  placebo_shifts: 99
+  train_fraction: 0.80
+  # Transition rates are per week. Mean waiting time = 1 / rate weeks.
+  fixed_transition_rates_per_week:
+    kappa_f: 3.5
+    gamma_f: 1.75
+    kappa_r: 1.5
+    gamma_r: 0.9
+    tau_f: 0.3333333333
+    tau_r: 0.3333333333
+  # Interpretation: latent/infectious/temporary-protection mean times are inverse rates.
+  initial_fit_quick: false
+
+quality_control:
+  max_missing_climate_weeks: 2
+  minimum_antigenic_coverage_for_antigenic_models: 0.60
+  minimum_antigenic_contiguous_weeks: 60
+  include_exploratory_sequence_model: true
+  require_contiguous_weekly_grid: true
+  fail_on_counts_exceeding_tests: true
+  allow_mean_imputation_for_antigenic_covariates: false

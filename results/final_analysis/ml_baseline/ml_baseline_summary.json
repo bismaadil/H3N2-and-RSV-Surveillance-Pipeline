@@ -1,0 +1,147 @@
+{
+  "analysis": "rolling_origin_training_cv_plus_chronological_rolling_one_week_holdout",
+  "train_fraction_of_calendar_rows": 0.7,
+  "rolling_folds": 4,
+  "models": [
+    "mean",
+    "ridge_alpha_10",
+    "random_forest_200_depth3_leaf5"
+  ],
+  "features": [
+    "flu_lag1",
+    "flu_lag2",
+    "flu_lag4",
+    "rsv_lag1",
+    "rsv_lag2",
+    "rsv_lag4",
+    "temp_lag1",
+    "humidity_lag1",
+    "season_sin",
+    "season_cos"
+  ],
+  "uses_only_lagged_outcomes_and_lagged_climate": true,
+  "random_train_test_split": false,
+  "causal_interpretation": false,
+  "prospective_fixed_origin_forecast_claim": false,
+  "targets": [
+    {
+      "target": "influenza_A_H3_detection_share_proxy",
+      "status": "completed",
+      "n_train": 49,
+      "n_test": 20,
+      "train_start": "2022-08-22",
+      "train_end": "2025-04-21",
+      "test_start": "2025-11-10",
+      "test_end": "2026-03-23",
+      "rolling_origin_training_cv": {
+        "mean": {
+          "folds": 3,
+          "mae_mean": 0.15457193491014581,
+          "mae_sd": 0.06164048349913653,
+          "rmse_mean": 0.1687297654443484
+        },
+        "ridge": {
+          "folds": 3,
+          "mae_mean": 0.09874351724781198,
+          "mae_sd": 0.11631930274343891,
+          "rmse_mean": 0.12125704504406187
+        },
+        "random_forest": {
+          "folds": 3,
+          "mae_mean": 0.08949148087420257,
+          "mae_sd": 0.10553446837638461,
+          "rmse_mean": 0.1027954221552889
+        }
+      },
+      "chronological_holdout": {
+        "mean_baseline": {
+          "mae": 0.15434350861101923,
+          "rmse": 0.1826448413710526
+        },
+        "ridge": {
+          "mae": 0.07535366757954617,
+          "rmse": 0.09564652776869116
+        },
+        "random_forest": {
+          "mae": 0.06037687820608136,
+          "rmse": 0.07374258929264903
+        }
+      },
+      "features": [
+        "flu_lag1",
+        "flu_lag2",
+        "flu_lag4",
+        "rsv_lag1",
+        "rsv_lag2",
+        "rsv_lag4",
+        "temp_lag1",
+        "humidity_lag1",
+        "season_sin",
+        "season_cos"
+      ]
+    },
+    {
+      "target": "RSV_detection_share",
+      "status": "completed",
+      "n_train": 54,
+      "n_test": 21,
+      "train_start": "2022-08-01",
+      "train_end": "2025-04-28",
+      "test_start": "2025-11-10",
+      "test_end": "2026-03-30",
+      "rolling_origin_training_cv": {
+        "mean": {
+          "folds": 3,
+          "mae_mean": 0.03612069785045139,
+          "mae_sd": 0.0195192052393016,
+          "rmse_mean": 0.044185379220976144
+        },
+        "ridge": {
+          "folds": 3,
+          "mae_mean": 0.051134333873585736,
+          "mae_sd": 0.035384065459391774,
+          "rmse_mean": 0.059094806670196176
+        },
+        "random_forest": {
+          "folds": 3,
+          "mae_mean": 0.03649216928305895,
+          "mae_sd": 0.008073197577029005,
+          "rmse_mean": 0.042648321941174315
+        }
+      },
+      "chronological_holdout": {
+        "mean_baseline": {
+          "mae": 0.05787698742611463,
+          "rmse": 0.06607068127270127
+        },
+        "ridge": {
+          "mae": 0.03803426193088709,
+          "rmse": 0.04312150394923121
+        },
+        "random_forest": {
+          "mae": 0.04683517114134729,
+          "rmse": 0.05469596991483448
+        }
+      },
+      "features": [
+        "flu_lag1",
+        "flu_lag2",
+        "flu_lag4",
+        "rsv_lag1",
+        "rsv_lag2",
+        "rsv_lag4",
+        "temp_lag1",
+        "humidity_lag1",
+        "season_sin",
+        "season_cos"
+      ]
+    }
+  ],
+  "limitations": [
+    "Influenza is the ECDC primary-care sentinel A(H3) detection-share proxy, not confirmed H3N2 incidence.",
+    "RSV is a sentinel detection share, not population incidence.",
+    "Rolling test-period lags use observed outcomes from prior test weeks; this is one-step rolling evaluation, not a fixed-origin multi-week forecast.",
+    "Only one final chronological holdout is reported; independent external validation is unavailable.",
+    "Predictive performance does not establish causal climate effects or biological pathogen interference."
+  ]
+}

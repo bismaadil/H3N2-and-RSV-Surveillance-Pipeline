@@ -1,0 +1,27 @@
+{
+  "fit_run_signature": "e783693855425720f272b9619487330c104f2bed882ba1f4827a6a2fd6b6476b",
+  "model": "M1_climate",
+  "primary_loglik": -758.8670659365049,
+  "primary_AIC": 1553.7341318730098,
+  "original_three_independent_seed_logliks": [
+    -859.5458702707842,
+    -859.5458739405586,
+    -758.8670707684886
+  ],
+  "nested_warm_start_loglik": -859.5458724604916,
+  "total_independent_global_starts": 6,
+  "independent_starts_in_selected_best_mode": 1,
+  "additional_seeds": [
+    103,
+    104,
+    105
+  ],
+  "additional_starts_converged": 3,
+  "additional_starts_total": 3,
+  "best_additional_loglik": -859.5458703315304,
+  "best_additional_AIC": 1755.0917406630608,
+  "best_additional_beats_primary": false,
+  "best_additional_seed": 104,
+  "interpretation": "Supplemental starts are a robustness diagnostic. The primary fit is not overwritten. If a future start finds a better converged mode, rerun Script 06 with a larger fit_seeds setting so all dependent outputs are regenerated together.",
+  "seed_table": "results/tables/m1_additional_multistart.csv"
+}

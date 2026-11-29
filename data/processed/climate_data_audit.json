@@ -1,0 +1,45 @@
+{
+  "source": "NASA POWER Daily API",
+  "parameters": [
+    "T2M",
+    "QV2M"
+  ],
+  "QV2M_interpretation": "specific humidity at 2 m; it is not relative humidity (RH2M).",
+  "specific_humidity_units": "NASA POWER API units are community-specific. The included cached snapshot does not preserve the original parameter-unit metadata; verify the live response metadata on refresh. Model fitting standardizes the series and does not assume a physical unit conversion.",
+  "cities": {
+    "Berlin": [
+      52.52,
+      13.405
+    ],
+    "Hamburg": [
+      53.5511,
+      9.9937
+    ],
+    "Munich": [
+      48.1351,
+      11.582
+    ],
+    "Cologne": [
+      50.9375,
+      6.9603
+    ],
+    "Frankfurt": [
+      50.1109,
+      8.6821
+    ]
+  },
+  "aggregation": "unweighted mean across available city values (minimum city count enforced per day), then weekly mean",
+  "response_metadata_by_city": {},
+  "cached_snapshot_reused": true,
+  "daily_city_snapshot_path": "data/raw/nasa_power_daily_by_city.csv",
+  "daily_city_snapshot_sha256": "3c1c0a725de9fa7efc1fa2e805a73fe0750f27c45b064bc2b45eb488952f8d79",
+  "minimum_cities_required_per_day": 3,
+  "start_date": "20220704",
+  "end_date": "20261004",
+  "n_weeks": 222,
+  "missing": {
+    "temp_raw": 0,
+    "specific_humidity_raw": 0
+  },
+  "units_note": "NASA POWER QV2M is specific humidity, not relative humidity. The included cached snapshot lacks original unit metadata; retain the response metadata after a --refresh and verify the AG community unit before interpreting absolute values. Standardisation does not establish units."
+}

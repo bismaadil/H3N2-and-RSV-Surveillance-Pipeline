@@ -1,0 +1,133 @@
+model,parameter,estimate,lower_bound,upper_bound,near_lower_bound,near_upper_bound,boundary_flag,optimizer_success,interpretation
+M0_seasonal,beta_f0,7.999999999999998,0.5,8.0,False,True,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M0_seasonal,beta_r0,5.875737479633002,0.2,8.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,season_f_sin,-0.04502908856187671,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,season_f_cos,-0.0036724697787478,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,season_r_sin,-0.03968284045497383,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,season_r_cos,-0.08628555990485531,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,omega_f0,0.008655620401713188,0.0019230769230769232,0.05,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,omega_r0,0.004807692307692308,0.004807692307692308,0.1,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M0_seasonal,a_f,0.0,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,a_r,0.0,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,phi_rf,0.0,0.0,0.95,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M0_seasonal,phi_fr,0.0,0.0,0.95,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M0_seasonal,theta_seq,0.0,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,theta_e,0.0,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,q_f,14.356392651740446,1.0,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,q_r,10.307402734215907,1.0,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,k_f,6.976322232999354,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,k_r,73.5402148525584,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,i0_f,0.0007280344408352491,1e-06,0.01,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,i0_r,0.0002205139924370313,1e-06,0.01,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,r0_f,0.7837412705786837,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.
+M0_seasonal,r0_r,0.7901735826721468,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,beta_f0,7.999999999999998,0.5,8.0,False,True,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M1_climate,beta_r0,6.332238575675149,0.2,8.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,season_f_sin,-0.07628540150135543,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,season_f_cos,-0.08176852198577467,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,season_r_sin,-0.16601812830904383,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,season_r_cos,-0.459332926448357,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,omega_f0,0.014332263932506636,0.0019230769230769232,0.05,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,omega_r0,0.004807692307692308,0.004807692307692308,0.1,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M1_climate,a_f,-0.06248943704657073,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,a_r,-0.31886806114290644,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,phi_rf,0.0,0.0,0.95,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M1_climate,phi_fr,0.0,0.0,0.95,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M1_climate,theta_seq,0.0,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,theta_e,0.0,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,q_f,9.419705036228864,1.0,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,q_r,10.301643039234282,1.0,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,k_f,6.846290101402884,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,k_r,92.94552079888135,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,i0_f,0.003837529667375371,1e-06,0.01,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,i0_r,0.000258482304569895,1e-06,0.01,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,r0_f,0.808213525129732,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.
+M1_climate,r0_r,0.7962320548399542,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,beta_f0,7.999999999999998,0.5,8.0,False,True,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M2_interference,beta_r0,6.452219458453498,0.2,8.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,season_f_sin,-0.10223560210362859,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,season_f_cos,-0.08469410533986399,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,season_r_sin,-0.17323737171221865,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,season_r_cos,-0.4807082388435511,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,omega_f0,0.0144132186554783,0.0019230769230769232,0.05,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,omega_r0,0.004807692307692308,0.004807692307692308,0.1,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M2_interference,a_f,-0.0641101040755081,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,a_r,-0.32732332765533223,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,phi_rf,0.0,0.0,0.95,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M2_interference,phi_fr,0.6211590298437886,0.0,0.95,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,theta_seq,0.0,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,theta_e,0.0,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,q_f,9.152054055247696,1.0,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,q_r,10.306056919036184,1.0,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,k_f,6.902183622969167,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,k_r,94.00997566098404,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,i0_f,0.0036170076526772133,1e-06,0.01,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,i0_r,0.00023428768791296389,1e-06,0.01,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,r0_f,0.8044570685952707,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.
+M2_interference,r0_r,0.7944384936170236,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,beta_f0,7.999999999999998,0.5,8.0,False,True,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M3_sequence_novelty,beta_r0,6.436209546284621,0.2,8.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,season_f_sin,-0.11559461010871663,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,season_f_cos,-0.0651602346794764,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,season_r_sin,-0.17335910199051274,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,season_r_cos,-0.48187670188423914,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,omega_f0,0.014841568698756644,0.0019230769230769232,0.05,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,omega_r0,0.004807692307692308,0.004807692307692308,0.1,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M3_sequence_novelty,a_f,-0.06314878693273718,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,a_r,-0.3271168514094094,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,phi_rf,0.0,0.0,0.95,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M3_sequence_novelty,phi_fr,0.6232685250499487,0.0,0.95,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,theta_seq,0.06801693209912507,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,theta_e,0.0,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,q_f,8.819894501305283,1.0,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,q_r,10.306600237062037,1.0,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,k_f,6.971086518101602,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,k_r,94.33713646607573,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,i0_f,0.00516319971525719,1e-06,0.01,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,i0_r,0.00023726960100102542,1e-06,0.01,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,r0_f,0.817406208394563,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_sequence_novelty,r0_r,0.7936321895933137,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,beta_f0,7.44899472311499,0.5,8.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,beta_r0,6.333025163950609,0.2,8.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,season_f_sin,-0.052413334745474494,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,season_f_cos,-0.5196743448050691,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,season_r_sin,-0.1661570928626419,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,season_r_cos,-0.45964134105134624,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,omega_f0,0.05000000000000001,0.0019230769230769232,0.05,False,True,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M3_esm2,omega_r0,0.004807692307692308,0.004807692307692308,0.1,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M3_esm2,a_f,-0.12696689061501232,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,a_r,-0.31914645592146673,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,phi_rf,0.0,0.0,0.95,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M3_esm2,phi_fr,0.0,0.0,0.95,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M3_esm2,theta_seq,0.0,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,theta_e,0.3205107110976595,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,q_f,2.7538893095020573,1.0,1000.0,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M3_esm2,q_r,10.301293896093796,1.0,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,k_f,7.6926920112985036,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,k_r,92.93026209056943,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,i0_f,0.010000000000000014,1e-06,0.01,False,True,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M3_esm2,i0_r,0.00025822940416251466,1e-06,0.01,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,r0_f,0.6062852580904329,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.
+M3_esm2,r0_r,0.7962328195468157,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,beta_f0,7.999999999999998,0.5,8.0,False,True,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M4_combined,beta_r0,6.320247625340117,0.2,8.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,season_f_sin,0.07745223707000326,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,season_f_cos,0.36751822013468516,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,season_r_sin,-0.16546658187421448,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,season_r_cos,-0.4689743631418486,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,omega_f0,0.002454764604091825,0.0019230769230769232,0.05,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,omega_r0,0.004807692307692308,0.004807692307692308,0.1,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M4_combined,a_f,0.31713364732029126,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,a_r,-0.3230122650625986,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,phi_rf,0.0,0.0,0.95,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M4_combined,phi_fr,0.1878348001301335,0.0,0.95,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,theta_seq,0.40426574330138854,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,theta_e,0.5009595140250269,-2.0,2.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,q_f,22.82340183147975,1.0,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,q_r,10.303670221554547,1.0,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,k_f,87.59217562578047,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,k_r,93.62156851786958,0.2,1000.0,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,i0_f,3.6313809916917545e-05,1e-06,0.01,True,False,True,True,Boundary estimate: do not interpret as a well-identified interior biological estimate.
+M4_combined,i0_r,0.00025181219130398336,1e-06,0.01,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,r0_f,0.7891642795119833,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.
+M4_combined,r0_r,0.795108109728357,0.05,0.9,False,False,False,True,Not within 0.5% of a parameter bound.

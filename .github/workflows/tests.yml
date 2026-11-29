@@ -1,0 +1,109 @@
+name: Tests, containers and Nextflow integration
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.lock
+      - name: Compile project Python files
+        run: python -m compileall -q scripts src tests
+      - name: Run complete test suite
+        run: python -m pytest -q --disable-warnings
+      - name: Verify source package manifest
+        run: python scripts/verify_manifest.py
+      - name: Run fixed-parameter numerical smoke evaluation
+        run: python scripts/06_fit_models.py --quick
+      - name: Run chronological ML benchmark
+        run: python scripts/12_ml_baseline.py
+      - name: Validate M1 optimality-suite plan
+        run: python scripts/run_m1_optimality_suite.py --plan-only
+
+  docker-nextflow-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    needs: python-validation
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python for source-data acquisition
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: Install pinned Python dependencies
+        run: python -m pip install -r requirements.lock
+
+      - name: Set up Java for Nextflow
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build core runtime image
+        run: docker build --pull -t h3n2-rsv-surveillance:1.0.0 .
+
+      - name: Run self-contained tests inside core image
+        run: >-
+          docker run --rm h3n2-rsv-surveillance:1.0.0
+          python -m pytest -q
+          --ignore=tests/test_nextflow_contract.py
+          -k "not test_recovery_simulation_keeps_missing_pattern_and_counts_valid"
+
+      - name: Verify bundled Nextflow launcher
+        run: |
+          chmod +x ./nextflow
+          ./nextflow -version
+
+      - name: Preview DSL2 workflow
+        run: ./nextflow run main.nf -preview --stage all --project .
+
+      - name: Download ECDC surveillance source data
+        run: python scripts/01_download_epi_data.py --refresh
+
+      - name: Download NASA POWER climate source data
+        run: python scripts/02_download_climate.py --refresh
+
+      - name: Download current NCBI H3N2 HA records
+        env:
+          NCBI_EMAIL: ${{ secrets.NCBI_EMAIL }}
+        run: python scripts/03_download_sequences.py --refresh
+
+      - name: Validate downloaded source inputs
+        run: python scripts/00_validate_inputs.py
+
+      - name: Run Nextflow tests in Docker
+        run: ./nextflow run main.nf -profile docker,test --project . -resume
+
+      - name: Execute offline data-preparation DAG in Docker
+        run: |
+          ./nextflow run main.nf \
+            -profile docker,offline \
+            --stage data \
+            --skip_esm true \
+            --project . \
+            --outdir results/ci_nextflow_data \
+            -with-report results/ci_nextflow_report.html \
+            -with-timeline results/ci_nextflow_timeline.html \
+            -with-trace results/ci_nextflow_trace.txt \
+            -resume

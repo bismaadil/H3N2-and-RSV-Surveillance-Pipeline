@@ -1,0 +1,31 @@
+{
+  "n_weeks": 222,
+  "first_week": "2022-07-04",
+  "last_week": "2026-09-28",
+  "missing": {
+    "tests_f": 0,
+    "flu_total_pos": 0,
+    "pos_f": 111,
+    "h1_pos": 103,
+    "tests_r": 0,
+    "pos_r": 0,
+    "temp_raw": 0,
+    "specific_humidity_raw": 0,
+    "pairwise_dominant_site_divergence": 0,
+    "pairwise_dominant_site_divergence_observed": 1,
+    "esm_embedding_novelty": 222,
+    "esm_embedding_novelty_observed": 222,
+    "koel7_mismatch": 0,
+    "n_current": 0,
+    "n_reference": 0,
+    "ep_missing_after_short_fill": 0,
+    "esm_missing_after_short_fill": 0,
+    "season_sin": 0,
+    "season_cos": 0
+  },
+  "pairwise_dominant_site_divergence_observed_coverage": 0.9954954954954955,
+  "pairwise_dominant_site_divergence_after_short_gap_fill_coverage": 1.0,
+  "esm_observed_coverage": 0.0,
+  "climate_short_gap_carry_forward_limit_weeks": 2,
+  "note": "Short missing runs are carried forward from the prior observation only; no future-value interpolation is used. Long gaps remain missing. Model stage checks required covariates before fitting."
+}

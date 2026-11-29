@@ -1,0 +1,14 @@
+{
+  "feature": "pairwise_dominant_site_divergence",
+  "model": "M3_sequence_novelty",
+  "baseline_model": "M2_interference",
+  "fit_run_signature": "e783693855425720f272b9619487330c104f2bed882ba1f4827a6a2fd6b6476b",
+  "observed_loglik_gain": 0.42212953410842147,
+  "null_median_gain": 5.219553722464013,
+  "n_shifts_attempted": 99,
+  "n_shifts_converged": 98,
+  "minimum_converged_shifts_required": 79,
+  "empirical_p_value": 0.9494949494949495,
+  "inference_eligible": true,
+  "interpretation": "Exploratory circular-shift placebo; not causal evidence. Only converged nuisance fits count; fewer than 80% converged shifts are reported without a p-value."
+}

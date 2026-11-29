@@ -1,0 +1,14 @@
+{
+  "feature": "esm_embedding_novelty",
+  "model": "M3_esm2",
+  "baseline_model": "M2_interference",
+  "fit_run_signature": "e783693855425720f272b9619487330c104f2bed882ba1f4827a6a2fd6b6476b",
+  "observed_loglik_gain": 3.557809416838154,
+  "null_median_gain": 5.248917435109206,
+  "n_shifts_attempted": 99,
+  "n_shifts_converged": 95,
+  "minimum_converged_shifts_required": 79,
+  "empirical_p_value": 0.59375,
+  "inference_eligible": true,
+  "interpretation": "Exploratory circular-shift placebo; not causal evidence. Only converged nuisance fits count; fewer than 80% converged shifts are reported without a p-value."
+}

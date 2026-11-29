@@ -1,0 +1,16 @@
+HA1 alignment template provenance
+Accession version: YEL88091.1
+Strain: A/Darwin/1415/2025
+Serotype: H3N2
+Host: Homo sapiens
+Collection date: 03-Aug-2025
+Geographic location: Australia: Darwin
+Source: included NCBI GenBank snapshot, protein accession YEL88091.1
+Feature used: annotated mat_peptide product=HA1, 329 amino acids
+NCBI record: https://www.ncbi.nlm.nih.gov/protein/YEL88091.1
+
+Purpose: alignment-coordinate template only. This sequence is NOT designated as a vaccine strain,
+not used as the biological baseline for classical p-epitope, and not evidence of antigenic phenotype.
+Before publication, independently confirm that the reference-to-query alignment coordinates map to
+the H3 numbering convention used in the cited A-E antigenic-site definition. This is an explicit
+manual scientific verification item.

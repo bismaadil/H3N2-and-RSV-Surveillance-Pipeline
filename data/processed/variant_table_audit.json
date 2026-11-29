@@ -1,0 +1,23 @@
+{
+  "n_sequences_used": 6974,
+  "n_unique_sequences": 1683,
+  "n_sequences_with_indels_vs_reference": 10,
+  "years": [
+    2019,
+    2020,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "reference_length": 329,
+  "thresholds": {
+    "min_count": 25,
+    "min_freq": 0.02,
+    "min_year_n": 30
+  },
+  "n_curated_variants": 42,
+  "coordinate_system": "reference FASTA index (1-based); H3 numbering NOT asserted",
+  "caveat": "Alternates are alleles that differ from a 2025 reference; direction of change must be read from the by-year frequencies, not assumed."
+}

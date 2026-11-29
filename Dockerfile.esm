@@ -1,0 +1,20 @@
+# CPU-only ESM-2 runtime.
+# Build the core image first:
+# docker build -t h3n2-rsv-surveillance:1.0.0 .
+
+FROM h3n2-rsv-surveillance:1.0.0
+
+ENV HF_HOME=/opt/esm-cache/.hf \
+    ESM_CACHE_DIR=/opt/esm-cache/.esm_chunks \
+    HF_HUB_DISABLE_TELEMETRY=1
+
+WORKDIR /opt/h3n2-rsv
+
+COPY requirements-esm.lock ./requirements-esm.lock
+
+RUN python -m pip install --no-cache-dir \
+      --index-url https://download.pytorch.org/whl/cpu \
+      "torch==2.6.0" \
+    && python -m pip install --no-cache-dir \
+      -r requirements-esm.lock \
+    && python -m pip check

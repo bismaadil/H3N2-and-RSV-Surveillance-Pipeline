@@ -1,0 +1,92 @@
+{
+  "quick_smoke_fit": false,
+  "climate_variable": "specific_humidity",
+  "climate_variable_definition": "NASA POWER QV2M specific humidity at 2 m; not relative humidity",
+  "covariate_standardisation": {
+    "climate": {
+      "mean": 7.0902050040355125,
+      "sd": 2.404379274480158,
+      "missing": 0,
+      "n_valid": 222,
+      "coverage": 1.0,
+      "complete": true,
+      "mean_imputation": false
+    },
+    "pairwise_dominant_site_divergence": {
+      "mean": 0.14058197396518765,
+      "sd": 0.03491344968807823,
+      "missing": 0,
+      "n_valid": 222,
+      "coverage": 1.0,
+      "complete": true,
+      "mean_imputation": false
+    },
+    "esm_embedding_novelty": {
+      "mean": 0.0012644725873072128,
+      "sd": 0.00047778581792445765,
+      "missing": 0,
+      "n_valid": 222,
+      "coverage": 1.0,
+      "complete": true,
+      "mean_imputation": false
+    }
+  },
+  "candidate_models": [
+    "M0_seasonal",
+    "M1_climate",
+    "M2_interference",
+    "M3_sequence_novelty",
+    "M3_esm2",
+    "M4_combined"
+  ],
+  "parameter_boundary_audit": "results/tables/parameter_boundary_audit.csv",
+  "minimum_antigenic_coverage": 0.6,
+  "sequence_reference_numbering_verified": true,
+  "sequence_feature_models_blocked_reason": null,
+  "mean_imputation_enabled": false,
+  "train_fraction": 0.8,
+  "temporal_holdout_performed": true,
+  "source_weeks": 222,
+  "fitting_weeks": 222,
+  "common_observation_window": {
+    "used_antigenic_features": [
+      "pairwise_dominant_site_divergence",
+      "esm_embedding_novelty"
+    ],
+    "source_rows": 222,
+    "fit_rows": 222,
+    "trimmed_before": 0,
+    "trimmed_after": 0,
+    "fit_start": "2022-07-04",
+    "fit_end": "2026-09-28",
+    "reason": "All candidates use the longest contiguous common antigenic-feature window.",
+    "feature_audit": {
+      "pairwise_dominant_site_divergence": {
+        "valid_weeks": 222,
+        "total_weeks": 222,
+        "coverage": 1.0,
+        "longest_contiguous_run_weeks": 222,
+        "eligible_for_feature_model": true,
+        "first_valid_week": "2022-07-04",
+        "last_valid_week": "2026-09-28"
+      },
+      "esm_embedding_novelty": {
+        "valid_weeks": 222,
+        "total_weeks": 222,
+        "coverage": 1.0,
+        "longest_contiguous_run_weeks": 222,
+        "eligible_for_feature_model": true,
+        "first_valid_week": "2022-07-04",
+        "last_valid_week": "2026-09-28"
+      }
+    }
+  },
+  "numba_compiled_likelihood": true,
+  "run_signature": "e783693855425720f272b9619487330c104f2bed882ba1f4827a6a2fd6b6476b",
+  "validation_type": "retrospective_temporal_holdout_with_as_of_week_sequence_features; not a prospective forecast",
+  "future_sequence_information_used_in_covariates": false,
+  "prospective_forecast_claim_permitted": false,
+  "sequence_feature_definition": "project-specific pairwise dominant-site divergence; exploratory global human H3N2 background feature, not classical p-epitope and not validated immune escape",
+  "outcome_definition": "ECDC German primary-care sentinel influenza A(H3) detections and RSV detections; H3 is not N2-confirmed H3N2",
+  "note": "All candidates in this AIC table are fitted to the same common observation window. Temporal holdout is retrospective conditional validation, not a prospective forecast."
+}

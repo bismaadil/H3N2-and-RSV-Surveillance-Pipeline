@@ -1,0 +1,66 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+.cache/
+
+# Nextflow runtime and temporary files
+.nextflow*
+work/
+nextflow.log*
+results/nextflow/
+results/ci_nextflow*
+results/logs/
+
+# Recomputable model artefacts
+data/processed/.esm_chunks/
+data/processed/.antigenic_weekly/
+data/processed/.hf/
+data/processed/esm_embedding_cache.npz
+data/processed/esm_embedding_cache.json
+
+# Raw third-party snapshots: hold until redistribution terms are verified
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/erviss_download_metadata.json
+
+# Intermediate and backup analysis outputs
+results/checkpoints/
+results/backup_*/
+results/bayesian_conditional/**/samples_*.csv
+results/bayesian_conditional/*samples*.csv
+results/global_optimality/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Known accidental empty file
+/=
+
+# Local scientific outputs and temporary validation runs
+# Full local analysis workspaces; curated results are packaged separately
+results/esm_nextflow_smoke/
+results/esm_nextflow_smoke_gpu/
+results/esm_nextflow_temporal_smoke_gpu/
+results/ml_baseline_validation/
+results/nextflow_fit_smoke_test/
+results/nextflow_ml_baseline_validation/
+results/viroclimate_data_validation/
+results/viroclimate_esm_analysis/
+results/viroclimate_esm_full/
+results/viroclimate_validation/
+results/viroclimate_all_preview/
+results/full_data_validation_workspace/
+results/full_esm_analysis_workspace/
+results/full_esm_workspace/
+results/validation_workspace/
+results/preview_workspace/
+.nextflow/

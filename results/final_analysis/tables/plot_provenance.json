@@ -1,0 +1,269 @@
+{
+  "plot_source": "observed project inputs and saved model/sensitivity outputs only",
+  "synthetic_data_used": false,
+  "fixed_result_arrays_used": false,
+  "figure_files": [
+    "Fig1_Epidemic_Fit.png",
+    "Fig2_Model_Selection.png",
+    "Fig3_Sensitivity_Heatmap.png",
+    "Fig4_Phase_Space.png",
+    "Fig5_Descriptive_Cross_Correlation.png",
+    "Fig6_Antigenic_Features.png",
+    "Fig7_Model_Fit.png",
+    "Fig8_Profile_Likelihood.png",
+    "Fig9_Climate_Covariate_Sensitivity.png",
+    "Fig10_M1_Multistart_Stability.png",
+    "Fig11_ML_Baseline.png"
+  ],
+  "selected_model": "M4_combined",
+  "fit_run_signature": "e783693855425720f272b9619487330c104f2bed882ba1f4827a6a2fd6b6476b",
+  "fit_weeks": 222,
+  "aic_source": "results/final_analysis/tables/aic_table.csv",
+  "sensitivity_source": "results/final_analysis/tables/fixed_rate_sensitivity.csv",
+  "sensitivity_heatmap_note": "One measured \u0394AIC outcome per saved scenario; no unmeasured values imputed.",
+  "model_fit_interval_method": "Deterministic Beta-Binomial predictive quantiles; no random draws.",
+  "profile_likelihood_source": "results/final_analysis/tables/profile_likelihoods.csv",
+  "esm_computed": true,
+  "reference_numbering_verified": true,
+  "sequence_feature_definition": "country-pair-stratified pairwise dominant-site mismatch between trailing and prior human H3N2 HA1 pools; not classical p-epitope and not antibody escape",
+  "outcome_definition": "German ECDC primary-care sentinel influenza A(H3) detections (not N2-confirmed H3N2) and RSV detections",
+  "future_sequence_information_used_in_sequence_feature": false,
+  "holdout_interpretation": "retrospective conditional temporal holdout; not a prospective forecast",
+  "cross_correlation_interpretation": "descriptive only; unadjusted for seasonality; A(H3) denominator is total influenza tests; not causal",
+  "sensitivity_validation": {
+    "model": "M2_interference",
+    "fit_run_signature": "e783693855425720f272b9619487330c104f2bed882ba1f4827a6a2fd6b6476b",
+    "main_fit_aic": 1557.3437923911263,
+    "sensitivity_baseline_aic": 1557.3437920957758,
+    "baseline_reproduction_error_aic": -2.9535044632211793e-07,
+    "tolerance_aic": 0.05,
+    "baseline_reproduced": true,
+    "quick_smoke": false,
+    "note": "Every scenario uses the same prepared fitting window and three local starts centred on the fitted MLE. Unsuccessful starts are retried at double iteration budget. Scenarios without a converged start and baseline mismatch abort inferential output.",
+    "all_scenarios_converged": true,
+    "starts_attempted_per_scenario": 3
+  },
+  "profile_validation": {
+    "model": "M4_combined",
+    "fit_run_signature": "e783693855425720f272b9619487330c104f2bed882ba1f4827a6a2fd6b6476b",
+    "profile_signature": "b7b0ea427ee9fa1b92e958e9020f80ad308774096cbc02e21e2273049e489ff5",
+    "saved_full_fit_logLik": -685.363484073001,
+    "profile_max_logLik": -685.3634839797758,
+    "profile_exceeds_saved_full_fit": false,
+    "all_profile_points_converged": true,
+    "n_profile_points": 47,
+    "grid_points_per_parameter_requested": 11,
+    "parameter_grid_covered_full_bounds": true,
+    "interval_method": "Grid-based linear interpolation at the chi-square(1) 95% likelihood-ratio cutoff; limits marked truncated if they reach parameter bounds.",
+    "intervals_file": "results/tables/profile_likelihood_intervals.csv",
+    "interpretation": "A profile point exceeding the saved joint-fit likelihood indicates the original fit may not be at the joint optimum; grid-based intervals are approximate and require finer refinement near crossings."
+  },
+  "climate_covariate_comparison": [
+    {
+      "variable": "specific_humidity",
+      "source_parameter": "QV2M",
+      "AIC": 1553.7341318730098,
+      "delta_AIC_vs_best_climate": 0.0,
+      "optimizer_success": true,
+      "n_converged_starts": null,
+      "n_starts": null
+    },
+    {
+      "variable": "temperature",
+      "source_parameter": "T2M",
+      "AIC": 1555.804521200148,
+      "delta_AIC_vs_best_climate": 2.070389327138173,
+      "optimizer_success": true,
+      "n_converged_starts": 7,
+      "n_starts": 10
+    }
+  ],
+  "ml_baseline": {
+    "analysis": "rolling_origin_training_cv_plus_chronological_rolling_one_week_holdout",
+    "train_fraction_of_calendar_rows": 0.7,
+    "rolling_folds": 4,
+    "models": [
+      "mean",
+      "ridge_alpha_10",
+      "random_forest_200_depth3_leaf5"
+    ],
+    "features": [
+      "flu_lag1",
+      "flu_lag2",
+      "flu_lag4",
+      "rsv_lag1",
+      "rsv_lag2",
+      "rsv_lag4",
+      "temp_lag1",
+      "humidity_lag1",
+      "season_sin",
+      "season_cos"
+    ],
+    "uses_only_lagged_outcomes_and_lagged_climate": true,
+    "random_train_test_split": false,
+    "causal_interpretation": false,
+    "prospective_fixed_origin_forecast_claim": false,
+    "targets": [
+      {
+        "target": "influenza_A_H3_detection_share_proxy",
+        "status": "completed",
+        "n_train": 49,
+        "n_test": 20,
+        "train_start": "2022-08-22",
+        "train_end": "2025-04-21",
+        "test_start": "2025-11-10",
+        "test_end": "2026-03-23",
+        "rolling_origin_training_cv": {
+          "mean": {
+            "folds": 3,
+            "mae_mean": 0.15457193491014581,
+            "mae_sd": 0.06164048349913653,
+            "rmse_mean": 0.1687297654443484
+          },
+          "ridge": {
+            "folds": 3,
+            "mae_mean": 0.09874351724781198,
+            "mae_sd": 0.11631930274343891,
+            "rmse_mean": 0.12125704504406187
+          },
+          "random_forest": {
+            "folds": 3,
+            "mae_mean": 0.08949148087420257,
+            "mae_sd": 0.10553446837638461,
+            "rmse_mean": 0.1027954221552889
+          }
+        },
+        "chronological_holdout": {
+          "mean_baseline": {
+            "mae": 0.15434350861101923,
+            "rmse": 0.1826448413710526
+          },
+          "ridge": {
+            "mae": 0.07535366757954617,
+            "rmse": 0.09564652776869116
+          },
+          "random_forest": {
+            "mae": 0.06037687820608136,
+            "rmse": 0.07374258929264903
+          }
+        },
+        "features": [
+          "flu_lag1",
+          "flu_lag2",
+          "flu_lag4",
+          "rsv_lag1",
+          "rsv_lag2",
+          "rsv_lag4",
+          "temp_lag1",
+          "humidity_lag1",
+          "season_sin",
+          "season_cos"
+        ]
+      },
+      {
+        "target": "RSV_detection_share",
+        "status": "completed",
+        "n_train": 54,
+        "n_test": 21,
+        "train_start": "2022-08-01",
+        "train_end": "2025-04-28",
+        "test_start": "2025-11-10",
+        "test_end": "2026-03-30",
+        "rolling_origin_training_cv": {
+          "mean": {
+            "folds": 3,
+            "mae_mean": 0.03612069785045139,
+            "mae_sd": 0.0195192052393016,
+            "rmse_mean": 0.044185379220976144
+          },
+          "ridge": {
+            "folds": 3,
+            "mae_mean": 0.051134333873585736,
+            "mae_sd": 0.035384065459391774,
+            "rmse_mean": 0.059094806670196176
+          },
+          "random_forest": {
+            "folds": 3,
+            "mae_mean": 0.03649216928305895,
+            "mae_sd": 0.008073197577029005,
+            "rmse_mean": 0.042648321941174315
+          }
+        },
+        "chronological_holdout": {
+          "mean_baseline": {
+            "mae": 0.05787698742611463,
+            "rmse": 0.06607068127270127
+          },
+          "ridge": {
+            "mae": 0.03803426193088709,
+            "rmse": 0.04312150394923121
+          },
+          "random_forest": {
+            "mae": 0.04683517114134729,
+            "rmse": 0.05469596991483448
+          }
+        },
+        "features": [
+          "flu_lag1",
+          "flu_lag2",
+          "flu_lag4",
+          "rsv_lag1",
+          "rsv_lag2",
+          "rsv_lag4",
+          "temp_lag1",
+          "humidity_lag1",
+          "season_sin",
+          "season_cos"
+        ]
+      }
+    ],
+    "limitations": [
+      "Influenza is the ECDC primary-care sentinel A(H3) detection-share proxy, not confirmed H3N2 incidence.",
+      "RSV is a sentinel detection share, not population incidence.",
+      "Rolling test-period lags use observed outcomes from prior test weeks; this is one-step rolling evaluation, not a fixed-origin multi-week forecast.",
+      "Only one final chronological holdout is reported; independent external validation is unavailable.",
+      "Predictive performance does not establish causal climate effects or biological pathogen interference."
+    ]
+  },
+  "ml_baseline_interpretation": "Exploratory chronological rolling one-step-ahead benchmark; kept separate from mechanistic AIC and not causal.",
+  "m1_multistart_stability": {
+    "independent_global_starts": 6,
+    "primary_seed_logliks": [
+      -859.5458702707842,
+      -859.5458739405586,
+      -758.8670707684886
+    ],
+    "supplemental_seed_logliks": [
+      -859.5458724604916,
+      -859.5458703315304,
+      -859.5458741811427
+    ],
+    "best_mode_found_by_one_of_six": true,
+    "fit_run_signature": "e783693855425720f272b9619487330c104f2bed882ba1f4827a6a2fd6b6476b"
+  },
+  "source_sha256": {
+    "data/processed/master_weekly.csv": "1f73061d3f565d1dc2ee7b63401c45211ca789060d6bef498ebee5291ebcdb71",
+    "data/processed/antigenic_weekly.csv": "edf3296b01149246355bdedd5fb4ad19e9b8b8aec127f38e7302e99ae8e8a617",
+    "results/tables/aic_table.csv": "e3d2055fb53a3c334c51cdb24981e030be044b6189dcfc7d6ca69b81191be88c",
+    "results/tables/fit_results.json": "e86ecb4855bb7556b245fdbf2fa0e336cbbfb258ac74585b9f7c9c67fb261753",
+    "results/tables/fit_run_metadata.json": "0b15b7bbc246c636a5e4829c378357c7662a3315b6fe3adcaeaf0c513e7fae68",
+    "results/tables/fixed_rate_sensitivity.csv": "a096f84d39d2841297f381bd1fb959ef529d3f4795632de5c76b5e3eaead2e70",
+    "results/tables/sensitivity_validation.json": "62ce948cd54ab4201922f6f4872cad74f7bbcfa95bfef2f332a96a4243323180",
+    "results/tables/profile_likelihoods.csv": "8c86d4c781fff8eaf0e3324cfd94b2ae8707129618b39279d019f687cf338574",
+    "results/tables/profile_validation.json": "7ca139036ca5e3e180d0a18e2cd60a7cb074ef144002a1c769de1cf24251aecb",
+    "data/processed/antigenic_coverage_audit.json": "1a9e1ddce30735e317cefff5e4bef71bc611b204511bc6fdacea0da5cedb4003",
+    "results/tables/m1_additional_multistart.csv": "fa9cada1f0a1ef4b0d0e32f5ee656cd46a18bc5e20bfdad2504d655090f07d0f",
+    "results/tables/m1_additional_multistart.json": "4a43e95afafe7594ff43e7c127cf0dd848747d0a5f897a5162f8511f11abddf2",
+    "results/tables/climate_covariate_comparison.csv": "738093ff9ea7ebc93aebe0c00d4a4330a0e7cdf0856f78c83da87a9037e08669",
+    "results/ml_baseline/ml_baseline_summary.json": "9d7249a303ad4c41ceca2e2e649301f150533209a2c200bb54a2b9eef6979d21",
+    "results/ml_baseline/ml_baseline_predictions.csv": "c5be1a585c49ea235649b5b28ec7c4804dd625bd8d05c5d18380ac9c9485682f"
+  },
+  "consistency_checks": {
+    "aic_matches_fit_results": true,
+    "fit_models_match_metadata": true,
+    "esm_model_claim_matches_actual_audit": true,
+    "sensitivity_baseline_reproduced": true,
+    "profile_fit_does_not_exceed_joint_fit": true,
+    "ml_baseline_is_separate_exploratory_analysis": true
+  }
+}

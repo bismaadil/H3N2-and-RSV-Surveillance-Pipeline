@@ -1,0 +1,15 @@
+{
+  "model": "M4_combined",
+  "fit_run_signature": "e783693855425720f272b9619487330c104f2bed882ba1f4827a6a2fd6b6476b",
+  "profile_signature": "b7b0ea427ee9fa1b92e958e9020f80ad308774096cbc02e21e2273049e489ff5",
+  "saved_full_fit_logLik": -685.363484073001,
+  "profile_max_logLik": -685.3634839797758,
+  "profile_exceeds_saved_full_fit": false,
+  "all_profile_points_converged": true,
+  "n_profile_points": 47,
+  "grid_points_per_parameter_requested": 11,
+  "parameter_grid_covered_full_bounds": true,
+  "interval_method": "Grid-based linear interpolation at the chi-square(1) 95% likelihood-ratio cutoff; limits marked truncated if they reach parameter bounds.",
+  "intervals_file": "results/tables/profile_likelihood_intervals.csv",
+  "interpretation": "A profile point exceeding the saved joint-fit likelihood indicates the original fit may not be at the joint optimum; grid-based intervals are approximate and require finer refinement near crossings."
+}

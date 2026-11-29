@@ -1,0 +1,5 @@
+model,parameter,mle_estimate,lower,upper,status,lower_truncated,upper_truncated,cutoff_delta_logLik,grid_points
+M4_combined,theta_seq,0.40426574330138854,0.28771009943866577,0.42346167483909014,grid_interpolated_95pct_profile_interval,False,False,-1.920729410347062,12
+M4_combined,theta_e,0.5009595140250269,0.3218389037510606,0.5204812767595773,grid_interpolated_95pct_profile_interval,False,False,-1.920729410347062,12
+M4_combined,phi_rf,0.0,0.0,0.5391242021479428,one_or_both_limits_truncated_at_parameter_bound,True,False,-1.920729410347062,11
+M4_combined,phi_fr,0.1878348001301335,0.0,0.95,one_or_both_limits_truncated_at_parameter_bound,True,True,-1.920729410347062,12

@@ -1,0 +1,40 @@
+{
+  "analysis_run_at_utc": "2026-11-08T17:18:04.225367+00:00",
+  "source_downloaded_at_utc": "2026-11-06T15:59:15.130658+00:00",
+  "raw_cache_used": true,
+  "source_url": "https://raw.githubusercontent.com/EU-ECDC/Respiratory_viruses_weekly_data/refs/heads/main/data/sentinelTestsDetectionsPositivity.csv",
+  "raw_file_sha256": "9f2477e3e0cf11061513562030b5924bfa11f7c74b72328a03bb7a837efa8a2e",
+  "country": "Germany",
+  "age_group": "total",
+  "surveillance_type_column": "survtype",
+  "surveillance_type_requested": "primary care sentinel",
+  "surveillance_type_available_values": [
+    "primary care sentinel"
+  ],
+  "n_weeks": 222,
+  "outcome_definition": {
+    "influenza": "ECDC pathogensubtype A(H3) detections; neuraminidase subtype N2 is not supplied by this surveillance series, so this is not confirmed H3N2.",
+    "influenza_denominator": "All influenza primary-care sentinel tests, not an H3-specific test denominator; pos_f/tests_f is a detection-share proxy, not population incidence or H3-specific positivity.",
+    "rsv": "ECDC primary-care sentinel RSV detections divided by RSV tests.",
+    "missing_subtype_rows": "Missing A(H3) source rows remain NA and are not converted to zero."
+  },
+  "first_week": "2022-07-04",
+  "last_week": "2026-09-28",
+  "missing_counts": {
+    "tests_f": 0,
+    "flu_total_pos": 0,
+    "pos_f": 111,
+    "h1_pos": 103,
+    "tests_r": 0,
+    "pos_r": 0
+  },
+  "observed_zero_counts": {
+    "tests_f": 0,
+    "flu_total_pos": 58,
+    "pos_f": 0,
+    "h1_pos": 0,
+    "tests_r": 0,
+    "pos_r": 102
+  },
+  "note": "Missing source rows are retained as NaN; zero is used only when source value is explicitly zero."
+}

@@ -1,0 +1,13 @@
+{
+  "model": "M2_interference",
+  "fit_run_signature": "e783693855425720f272b9619487330c104f2bed882ba1f4827a6a2fd6b6476b",
+  "main_fit_aic": 1557.3437923911263,
+  "sensitivity_baseline_aic": 1557.3437920957758,
+  "baseline_reproduction_error_aic": -2.9535044632211793e-07,
+  "tolerance_aic": 0.05,
+  "baseline_reproduced": true,
+  "quick_smoke": false,
+  "note": "Every scenario uses the same prepared fitting window and three local starts centred on the fitted MLE. Unsuccessful starts are retried at double iteration budget. Scenarios without a converged start and baseline mismatch abort inferential output.",
+  "all_scenarios_converged": true,
+  "starts_attempted_per_scenario": 3
+}

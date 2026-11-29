@@ -1,0 +1,3 @@
+variable,source_parameter,AIC,logLik,optimizer_success,source,n_converged_starts,n_starts,delta_AIC_vs_best_climate
+specific_humidity,QV2M,1553.7341318730098,-758.8670659365049,True,primary_script06_fit,,,0.0
+temperature,T2M,1555.804521200148,-759.902260600074,True,independent_M1_refit,7.0,10.0,2.070389327138173
